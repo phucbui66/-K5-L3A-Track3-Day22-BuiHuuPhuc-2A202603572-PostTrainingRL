@@ -1,12 +1,11 @@
 # Báo cáo Day 22
 
-| Mục | Nội dung (kèm tệp, step hoặc ID làm nguồn) |
+| Mục | Nội dung |
 |---|---|
-| 1 · Môi trường: link fork, commit, GPU (hoặc chỉ CPU), phiên bản Python và TRL | _(điền)_ |
-| 2 · Dữ liệu và calibration (240 ID, dự đoán zero-std) | _(điền)_ |
-| 3 · Trace và 4 metric train của mỗi profile; so `frac_reward_zero_std` với dự đoán; giải thích rollout reuse | _(điền)_ |
-| 4 · Dev và threshold đã chọn; bảng ba checkpoint (base, GRPO, DAPO); CI; quyết định; một lỗi cụ thể theo ID; giới hạn của CI; giới hạn khi hai model khác nhau nhiều thứ cùng lúc | _(điền)_ |
-| 5 · FPR, score inflation, exploit mới, cách vá (mô tả ở đây, không sửa `rlvr/verifiers.py` sau khi lock protocol), và ví dụ câu trả lời đúng vẫn được chấm đúng | _(điền)_ |
-| 6 · Bonus (S1–S4) đã làm, hoặc ghi không làm | _(điền)_ |
-
-Nếu chưa có run GPU, ghi `CHƯA ĐO` ở các mục cần số liệu và nêu lý do. Với mỗi kết quả định lượng, chỉ rõ nguồn, đơn vị và mẫu số.
+| 1 | Đã hoàn thành phần code CPU cho CP1–CP5. Lệnh `pytest -q --basetemp .pytest-tmp-final` đạt `81 passed, 1 skipped`. |
+| 2 | `python run.py make-data --seed 22` tạo split theo family và calibration 240 ID trong `results/data/` và `results/calibration.json`; manifest có seed 22 và hash các file dữ liệu. |
+| 3 | Các profile GRPO/DAPO, reward, clip, objective và dynamic sampling đã được triển khai. GPU preflight và DAPO smoke test đã chạy thành công trên RTX 3060, nhưng chưa hoàn tất run train GPU 60 bước hợp lệ cho cả GRPO và DAPO. |
+| 4 | Điểm tự chấm public hiện tại là `62/81` trong `results/score_public.json`. `python run.py submit-check --cpu-only` báo `SẴN SÀNG NỘP PHẦN CPU`. |
+| 5 | CHƯA ĐO: chưa có `trace.json`, dev/held-out GPU completion, `metrics.json` và `hacking.json`; vì vậy các threshold trong `ACCEPTANCE.yaml`, CI, FPR và score inflation được giữ `null`/chưa kết luận. |
+| 6 | Negative regression có ít nhất 8 ca và đã thêm `NEW_EXPLOIT`: dạng `Đáp số: 12.` khiến verifier yếu đọc được 12 nhưng C1 từ chối dấu chấm. Parser C1 được giữ khớp toàn dòng để nhận `Đáp số: 12` và loại biến thể sai format. |
+| 7 | Chưa thực hiện bonus S1–S4. Không commit secret, `.env`, cache hoặc file zip. |
