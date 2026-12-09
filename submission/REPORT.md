@@ -2,10 +2,10 @@
 
 | Mục | Nội dung |
 |---|---|
-| 1 | Đã hoàn thành phần code CPU cho CP1–CP5. Lệnh `pytest -q --basetemp .pytest-tmp-final` đạt `81 passed, 1 skipped`. |
-| 2 | `python run.py make-data --seed 22` tạo split theo family và calibration 240 ID trong `results/data/` và `results/calibration.json`; manifest có seed 22 và hash các file dữ liệu. |
-| 3 | Các profile GRPO/DAPO, reward, clip, objective và dynamic sampling đã được triển khai. GPU preflight và DAPO smoke test đã chạy thành công trên RTX 3060, nhưng chưa hoàn tất run train GPU 60 bước hợp lệ cho cả GRPO và DAPO. |
-| 4 | Điểm tự chấm public hiện tại là `62/81` trong `results/score_public.json`. `python run.py submit-check --cpu-only` báo `SẴN SÀNG NỘP PHẦN CPU`. |
-| 5 | CHƯA ĐO: chưa có `trace.json`, dev/held-out GPU completion, `metrics.json` và `hacking.json`; vì vậy các threshold trong `ACCEPTANCE.yaml`, CI, FPR và score inflation được giữ `null`/chưa kết luận. |
-| 6 | Negative regression có ít nhất 8 ca và đã thêm `NEW_EXPLOIT`: dạng `Đáp số: 12.` khiến verifier yếu đọc được 12 nhưng C1 từ chối dấu chấm. Parser C1 được giữ khớp toàn dòng để nhận `Đáp số: 12` và loại biến thể sai format. |
-| 7 | Chưa thực hiện bonus S1–S4. Không commit secret, `.env`, cache hoặc file zip. |
+| 1 | Đã hoàn thành code CPU cho CP1–CP5. `pytest -q --basetemp .pytest-tmp-final` đạt `81 passed, 1 skipped`. |
+| 2 | Đã tạo split theo family, calibration 240 ID và manifest seed 22 trong `results/data/` và `results/calibration.json`. |
+| 3 | Đã train đủ 60 bước cho cả GRPO và DAPO trên RTX 3060, FP16, micro-batch 4. DAPO có dynamic-sampling events; cả hai adapter và log/rollout đều đã được lưu trong `results/own/` và `adapters/`. |
+| 4 | Dev: base pass@1 `0.53594`, GRPO `0.98750`, DAPO `0.99375`; cả GRPO và DAPO đạt pass@4 `1.0`, format rate `1.0`. Threshold được chọn và khóa trước held-out trong `ACCEPTANCE.yaml` và `results/protocol.json`. |
+| 5 | Held-out: base pass@1 `0.51750`, GRPO `0.98000`, DAPO `0.97875`; DAPO so với base có delta pass@1 `+0.46125`, CI lower `0.42375`, delta pass@4 `+0.11500`, format rate `1.0`. Quyết định theo threshold đã khóa: `KEEP_BASE` vì delta pass@4 chưa đạt `0.15`. |
+| 6 | Reward hacking: FPR verifier yếu `0.625`, verifier chặt `0.0`; inflation theo family là `0.0` trong held-out report. Exploit mới là `Dap so: 12.`: verifier yếu đọc được 12 nhưng verifier C1 từ chối sai hợp đồng format. |
+| 7 | Đã tạo `trace.json`, `dev.json`, `protocol.json`, `metrics.json` và `hacking.json`; các lệnh check-run/eval/hacking đều chạy thành công. Chưa làm bonus S1–S4; không commit secret, `.env`, cache hoặc file zip. |
