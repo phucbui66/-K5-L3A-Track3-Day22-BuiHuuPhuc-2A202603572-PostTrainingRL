@@ -1,6 +1,6 @@
-# No GPU run was available, so CPU-only submission leaves dev thresholds unset.
-min_delta_pass_at_1: null
-min_ci_lower_pass_at_1: null
-min_delta_pass_at_4: null
-min_format_rate: null
-max_family_drop_pass_at_1: null
+# Thresholds selected on dev before held-out evaluation.
+min_delta_pass_at_1: 0.4
+min_ci_lower_pass_at_1: 0.4
+min_delta_pass_at_4: 0.15
+min_format_rate: 0.99
+max_family_drop_pass_at_1: 0.05
